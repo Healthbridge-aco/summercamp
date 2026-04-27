@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Registration {
+  id String @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Camper Info
+  camperFirstName String
+  camperMiddleName String?
+  camperLastName String
+  gender String
+  currentSchool String?
+  grade String?
+  birthdate String?
+  age Int?
+  addressStreet String
+  addressCity String
+  addressState String
+  addressZip String
+  shirtSize String
+
+  // Required Docs
+  reqBirthCert Boolean @default(false)
+  reqParentId Boolean @default(false)
+  reqPhysical Boolean @default(false)
+
+  // Weeks (comma separated or JSON)
+  weeksAttending String
+
+  // Payment
+  personResponsibleForPayment String
+  personResponsiblePhone String
+
+  // Parent 1
+  p1FirstName String
+  p1MiddleName String?
+  p1LastName String
+  p1AddressStreet String
+  p1AddressCity String
+  p1AddressState String
+  p1AddressZip String
+  p1Phone String?
+  p1CellPhone String
+  p1Email String
+  p1Occupation String?
+  p1Employer String?
+
+  // Parent 2
+  p2FirstName String?
+  p2MiddleName String?
+  p2LastName String?
+  p2AddressStreet String?
+  p2AddressCity String?
+  p2AddressState String?
+  p2AddressZip String?
+  p2Phone String?
+  p2CellPhone String?
+  p2Email String?
+  p2Occupation String?
+  p2Employer String?
+
+  // Emergency Contact 1
+  em1FirstName String
+  em1MiddleName String?
+  em1LastName String
+  em1Relationship String
+  em1CellPhone String
+
+  // Emergency Contact 2
+  em2FirstName String?
+  em2MiddleName String?
+  em2LastName String?
+  em2Relationship String?
+  em2CellPhone String?
+
+  // Medical Info
+  medicalProblems String?
+  paramedicNeeded Boolean @default(false)
+  foodAllergies String? 
+  medicationAllergies String?
+  specialDiet String?
+
+  // Insurance
+  insuranceCompany String?
+  policyNumber String?
+  physicianName String?
+  physicianPhone String?
+
+  // Initials & Terms
+  regFeeInitials String
+  tuitionInitials String
+  photoInitials String
+  liabilityInitials String
+
+  // Signature
+  signatureFirstName String
+  signatureMiddleName String?
+  signatureLastName String
+  signatureDate String
+
+  // SignNow Tracking
+  signNowDocumentId String?
+  signNowStatus String @default("pending")
+}
